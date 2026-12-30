@@ -822,7 +822,7 @@ function toggleJourney(id, btn) {
 }
 
 // ── Featured Projects Spotlight ──
-// Order is deliberate: lead with the live product (and its demo reel), then the most professional artifact, then the NDA flagship.
+// Order is deliberate: lead with the live product (and its demo reel), then the most professional artifact, then the co-created GymRank.
 const featuredProjects = [
     {
         id: 'pokemon-team-builder',
@@ -1057,38 +1057,83 @@ const featuredProjects = [
         }
     },
     {
-        id: 'medical-platform',
-        title: 'AI Medical Platform',
+        id: 'gymrank',
+        title: 'GymRank',
         track: {
-            sub: { en: 'clinical decision support · tech lead', pt: 'apoio à decisão clínica · liderança técnica' },
-            tag: { en: 'NDA', pt: 'NDA' },
-            stack: 'React · PostgreSQL'
+            sub: { en: 'offline-first strength training, with Davi Noah', pt: 'treino de força offline-first, com Davi Noah' },
+            tag: { en: 'live', pt: 'no ar' },
+            stack: 'React · Supabase'
         },
-        logo: null,
-        locked: true,
-        status: {
-            en: 'NDA · Led Jan.–Jun. 2026',
-            pt: 'NDA · Liderado jan.–jun. 2026'
+        logo: {
+            src: 'assets/icons/gymrank-mark.svg',
+            alt: 'GymRank logo'
+        },
+        production: {
+            en: 'Enzo Esmeraldo and <a href="https://davinoah.dev/" target="_blank" rel="noreferrer">Davi Noah</a>',
+            pt: 'Enzo Esmeraldo e <a href="https://davinoah.dev/" target="_blank" rel="noreferrer">Davi Noah</a>'
         },
         description: {
-            en: 'The project I led at Colégio Christus: an <strong>AI-assisted medical platform</strong> that supports doctors before, during, and after consultations. It\'s under NDA, so no screenshots, but here\'s what I can tell you.',
-            pt: 'O projeto que liderei no Colégio Christus: uma <strong>plataforma médica assistida por IA</strong> que apoia médicos antes, durante e depois das consultas. Tá sob NDA, então sem screenshots, mas dá pra contar isso aqui.'
+            en: 'A strength-training PWA I co-created with Davi Noah, built to <strong>keep working inside the gym, signal or not</strong>. You log each set on the device, and your lifts become a <strong>strength rank adjusted to your body</strong>, from Crow to Dragon.',
+            pt: 'Uma PWA de treino de força que criei junto com o Davi Noah, feita pra <strong>funcionar dentro da academia, com ou sem sinal</strong>. Você registra cada série no aparelho, e suas cargas viram um <strong>rank de força ajustado ao seu corpo</strong>, de Corvo a Dragão.'
         },
         narrative: {
             en: {
-                problem: 'Clinical decision-making runs on scattered records and zero tooling built for the consultation itself.',
-                decision: 'Own the whole surface (design system, React front-end, Node/PostgreSQL back-end and AI automations) so the product speaks one language.',
-                outcome: 'Promoted to project lead to run it: team, architecture, and delivery from vision to deployment.'
+                problem: 'Gym signal drops all the time, and a set you logged can\'t vanish between the phone and the server.',
+                decision: 'IndexedDB is the truth during the workout. An outbox syncs to Supabase when the connection returns, and the server has the final say on ranks.',
+                outcome: 'A free app, live at gymranks.app, with workout plans, ranks by exercise and muscle, progress charts and a rest timer that alerts you even with the app closed.'
             },
             pt: {
-                problem: 'A decisão clínica roda sobre registros espalhados e zero ferramentas pensadas para a própria consulta.',
-                decision: 'Cuidar da superfície inteira (design system, front-end em React, back-end em Node/PostgreSQL e automações com IA) pra que o produto fale uma língua só.',
-                outcome: 'Promovido a líder de projeto para tocá-lo: time, arquitetura e entrega da visão ao deploy.'
+                problem: 'O sinal da academia cai o tempo todo, e uma série registrada não pode sumir entre o celular e o servidor.',
+                decision: 'Durante o treino, o IndexedDB é a verdade. Uma outbox sincroniza com o Supabase quando a conexão volta, e o servidor dá a palavra final no rank.',
+                outcome: 'Um app grátis, no ar em gymranks.app, com fichas, ranks por exercício e músculo, gráficos de evolução e um descanso que avisa mesmo com o app fechado.'
             }
         },
-        technologies: ['React', 'Node.js', 'PostgreSQL', 'AI Automation'],
-        images: [],
-        links: {}
+        technologies: ['React', 'TypeScript', 'Dexie', 'Supabase', 'TanStack Query', 'Zod', 'Playwright'],
+        images: [
+            {
+                src: 'assets/projectCovers/gymrank/showcase.webp',
+                alt: 'GymRank on three phones: home, an active workout with the rest timer, and the strength rank',
+                fit: 'cover',
+                position: 'center top',
+                caption: {
+                    en: 'Home, active workout and rank. Every set saves to the device as you check it off.',
+                    pt: 'Início, treino ativo e rank. Cada série é salva no aparelho assim que você marca.'
+                }
+            },
+            {
+                src: 'assets/projectCovers/gymrank/ranks.webp',
+                alt: 'GymRank ranks on three phones: by exercise, overall, and on a muscle map',
+                fit: 'cover',
+                position: 'center top',
+                caption: {
+                    en: 'Ranks by exercise, overall and on a muscle map.',
+                    pt: 'Ranks por exercício, geral e no mapa muscular.'
+                }
+            },
+            {
+                src: 'assets/projectCovers/gymrank/evolution.webp',
+                alt: 'GymRank progress on three phones: points by muscle, rank over time, and the workout summary',
+                fit: 'cover',
+                position: 'center top',
+                caption: {
+                    en: 'Progress by muscle, rank over time and the post-workout summary.',
+                    pt: 'Evolução por músculo, rank ao longo do tempo e o resumo pós-treino.'
+                }
+            },
+            {
+                src: 'assets/projectCovers/gymrank/landing.webp',
+                alt: 'GymRank landing page on desktop with the Dragon rank emblem',
+                fit: 'cover',
+                position: 'center top',
+                caption: {
+                    en: 'The landing page on desktop, with Dragon, the top rank.',
+                    pt: 'A landing no desktop, com o Dragão, o rank máximo.'
+                }
+            }
+        ],
+        links: {
+            demo: 'https://gymranks.app/'
+        }
     },
     {
         id: 'dino-library',
@@ -1951,7 +1996,7 @@ function ensureLinerModal() {
 function buildLiner(project) {
     const t = translations[currentLang] || translations.en;
     const credits = [
-        [t['liner.production'], 'Enzo Esmeraldo'],
+        [t['liner.production'], project.production ? pickLang(project.production) : 'Enzo Esmeraldo'],
         [t['liner.stack'], project.technologies.join(' · ')],
         [t['liner.status'], project.status ? pickLang(project.status) : pickLang(project.track.tag)]
     ];

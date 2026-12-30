@@ -4385,6 +4385,16 @@ body.is-music-playing .track-row.is-cued .track-eq i:nth-child(3) { animation-de
     color: rgb(var(--text-rgb));
 }
 
+.liner-credits dd a {
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--text-rgb) / 0.35);
+    text-underline-offset: 3px;
+}
+
+.liner-credits dd a:hover {
+    text-decoration-color: currentColor;
+}
+
 .liner-narrative {
     margin-top: 40px;
 }
